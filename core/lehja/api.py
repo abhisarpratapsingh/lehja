@@ -19,7 +19,7 @@ import time
 from . import access, stt, voices
 from .adapters import wispr
 from .agent import Session, is_calm, list_scenarios, load_scenario, opening, report, take_turn
-from .audio import TARGET_SR, decode, level_stats, normalise, trim_edges
+from .audio import TARGET_SR, decode, level_stats, normalise, trim_edges, AudioTooLong
 from .quality import assess
 from .baseline import Baseline, BaselineStore, calibrate
 from .detectors import analyze
@@ -60,6 +60,19 @@ MAX_UPLOAD = 20 * 1024 * 1024  # about 10 minutes of 16 kHz WAV; far more than o
 MAX_STREAM_SECONDS = 60  # one streamed utterance; a turn is a few seconds
 MAX_STREAM_BYTES = MAX_STREAM_SECONDS * 16000 * 2  # 16 kHz PCM16, about 1.9 MB
 MAX_SESSIONS = 300  # oldest calls are forgotten first, so a public demo cannot fill memory
+MAX_AUDIO_SECONDS = 60  # one uploaded turn or calibration line; checked before any analysis
+
+
+def server_profiles() -> bool:
+    """Save and list voice profiles on this server? Yes when self-hosted (Docker, no keys). Off on a
+    hosted deployment (LEHJA_API_KEYS set, or Vercel), where the profile stays on the caller's
+    device and travels with each request as `baseline`. LEHJA_SERVER_PROFILES=on|off overrides."""
+    v = os.environ.get("LEHJA_SERVER_PROFILES", "").strip().lower()
+    if v in ("on", "1", "true", "yes"):
+        return True
+    if v in ("off", "0", "false", "no"):
+        return False
+    return not (os.environ.get("LEHJA_API_KEYS", "").strip() or os.environ.get("VERCEL"))
 
 
 def _remember(s: Session) -> None:
@@ -79,7 +92,7 @@ def _base(speaker_id: str = "", baseline: str = "") -> Baseline | None:
             return b
         except Exception as e:  # noqa: BLE001
             raise HTTPException(400, "baseline must be the 'baseline' object that /api/calibrate returned") from e
-    return store.load(speaker_id) if speaker_id else None
+    return store.load(speaker_id) if speaker_id and server_profiles() else None
 
 
 def _state(state: str) -> Session:
@@ -100,7 +113,9 @@ async def _read_audio(f: UploadFile) -> tuple[dict, np.ndarray, int]:
     if len(raw) > MAX_UPLOAD:
         raise HTTPException(413, "audio too long: send one turn at a time")
     try:
-        y0, sr = decode(raw)
+        y0, sr = decode(raw, max_seconds=MAX_AUDIO_SECONDS)
+    except AudioTooLong as e:
+        raise HTTPException(413, f"audio too long ({e}): send one turn of at most {MAX_AUDIO_SECONDS} s") from e
     except Exception as e:  # noqa: BLE001
         raise HTTPException(400, f"could not read audio: {e}") from e
     levels = level_stats(y0, sr)
@@ -111,7 +126,7 @@ async def _read_audio(f: UploadFile) -> tuple[dict, np.ndarray, int]:
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True, "version": __version__, "offline": True,
-            "speakers": len(store.list()), "sessions": len(sessions)}
+            "speakers": len(store.list()) if server_profiles() else 0, "sessions": len(sessions)}
 
 
 @app.post("/api/check")
@@ -138,7 +153,8 @@ async def calibrate_speaker(speaker_id: str = Form(...), neutral: UploadFile = F
         feats[name] = extract(y, sr)
         checks[name] = assess(levels, feats[name], name)
     b = calibrate(feats, speaker_id=speaker_id)
-    store.save(b)
+    if server_profiles():
+        store.save(b)  # self-hosted only; hosted, the client keeps the returned baseline
     tracks = {k: _track(feats[k], b) for k in ("neutral", "question")}
     warnings = []
     for name, c in checks.items():
@@ -164,7 +180,11 @@ def _baseline_card(b) -> dict:
 
 @app.get("/api/speakers")
 def speakers() -> list[dict]:
+    """Voice profiles saved on this server. Empty on a hosted deployment, where profiles live
+    on each caller's device and are never listed to anyone else."""
     out = []
+    if not server_profiles():
+        return out
     for sid in store.list():
         b = store.load(sid)
         if b:

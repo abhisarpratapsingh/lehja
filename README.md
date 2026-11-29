@@ -19,7 +19,7 @@ docker compose up
 ```
 Open **http://localhost:3000** in Chrome. No API keys and no `.env` file are needed: the voice is measured on your machine. Use the microphone, or type the words when speech recognition mishears. Saved voice calibrations live in the `lehja-data` volume.
 
-Optional, in a `.env` file next to `docker-compose.yml` (every setting is listed in `.env.example`): `SARVAM_API_KEY`, `GROQ_API_KEY` or `WISPR_API_KEY` to have a server speech-to-text supply the words for audio that comes without them, and `LEHJA_API_KEYS`, `LEHJA_SITE_ORIGINS` and the `LEHJA_RATE_*` limits if you host the API for others. With no keys the API is open, with a per-address limit on the endpoints that analyse audio.
+Optional, in a `.env` file next to `docker-compose.yml` (every setting is listed in `.env.example`): `SARVAM_API_KEY`, `GROQ_API_KEY` or `WISPR_API_KEY` to have a server speech-to-text supply the words for audio that comes without them, and `LEHJA_API_KEYS`, `LEHJA_SITE_ORIGINS` and the `LEHJA_RATE_*` limits if you host the API for others. With no keys the API is open, with a per-address limit on the endpoints that analyse audio. Hosting for others (keys set, or on Vercel), voice profiles are not saved or listed on the server: each caller's profile stays on their device, and `LEHJA_SERVER_PROFILES` overrides this. Uploaded audio is limited to 60 s per turn.
 
 Without Docker (Python 3.12, plus ffmpeg on the PATH for browser audio formats):
 ```bash
@@ -77,7 +77,7 @@ SDKs: `sdk/python/lehja_client.py` (standard library only) and `sdk/js/lehja.mjs
 ## Proof
 
 ```bash
-cd core && pip install -r requirements.txt pytest httpx && python -m pytest -q   # 91 tests
+cd core && pip install -r requirements.txt pytest httpx && python -m pytest -q   # 105 tests
 python bench/run_bench.py --synthetic   # pipeline sanity check on generated voices, not a claim
 python bench/run_bench.py               # your recorded pairs in bench/pairs.csv + bench/clips/
 ```

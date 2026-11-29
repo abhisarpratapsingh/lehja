@@ -7,6 +7,7 @@ transcript for risky words. Only the Lehja agent also sees HOW things were said.
 from __future__ import annotations
 
 import os
+import re
 import uuid
 from dataclasses import asdict, dataclass, field
 
@@ -22,9 +23,12 @@ SCENARIO_DIR = os.path.join(os.path.dirname(__file__), "scenarios")
 
 
 def load_scenario(sid: str) -> dict:
-    path = os.path.join(SCENARIO_DIR, f"{sid}.yaml")
-    if not os.path.exists(path):
+    """Load one scenario by id. Only the ids of the YAML files shipped in scenarios/ are accepted,
+    so a crafted id cannot point outside that folder."""
+    known = {fn[:-5] for fn in os.listdir(SCENARIO_DIR) if fn.endswith(".yaml")}
+    if not isinstance(sid, str) or not re.fullmatch(r"[a-z0-9_]{1,64}", sid) or sid not in known:
         raise KeyError(sid)
+    path = os.path.join(SCENARIO_DIR, f"{sid}.yaml")
     with open(path, encoding="utf-8") as fh:
         return yaml.safe_load(fh)
 

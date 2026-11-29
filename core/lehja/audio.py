@@ -19,14 +19,18 @@ from scipy.signal import resample_poly
 TARGET_SR = 16000
 
 
-def _decode_with_ffmpeg(data: bytes) -> tuple[np.ndarray, int]:
+class AudioTooLong(ValueError):
+    """The recording is longer than the caller allows; raised before the audio is analysed."""
+
+
+def _decode_with_ffmpeg(data: bytes, max_seconds: float | None = None) -> tuple[np.ndarray, int]:
     """Fallback for browser formats (webm/ogg/mp4) when ffmpeg is available."""
     if not shutil.which("ffmpeg"):
         raise ValueError("Unsupported audio format and ffmpeg is not installed")
     # Feed ffmpeg through stdin: no temp file (Windows cannot reopen an open NamedTemporaryFile).
     proc = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", "1", "-ar", str(TARGET_SR),
-         "-f", "wav", "pipe:1"],
+         *(["-t", f"{max_seconds + 1:.0f}"] if max_seconds else []), "-f", "wav", "pipe:1"],
         input=data, capture_output=True, check=False, timeout=30,
     )
     if proc.returncode != 0:
@@ -35,8 +39,19 @@ def _decode_with_ffmpeg(data: bytes) -> tuple[np.ndarray, int]:
     return y, sr
 
 
-def decode(data: bytes | str) -> tuple[np.ndarray, int]:
-    """Decode to mono float32 at the file's own level (no normalising), 16 kHz."""
+def decode(data: bytes | str, max_seconds: float | None = None) -> tuple[np.ndarray, int]:
+    """Decode to mono float32 at the file's own level (no normalising), 16 kHz.
+    With max_seconds, a longer recording raises AudioTooLong: read from the file header before
+    decoding when the format has one, and ffmpeg stops decoding just past the limit."""
+    if max_seconds and isinstance(data, (bytes, bytearray)):
+        try:
+            info = sf.info(io.BytesIO(data))
+            if info.samplerate and info.frames / info.samplerate > max_seconds:
+                raise AudioTooLong(f"{info.frames / info.samplerate:.0f} s")
+        except AudioTooLong:
+            raise
+        except Exception:  # noqa: BLE001 (no readable header: checked after decoding)
+            pass
     try:
         if isinstance(data, (bytes, bytearray)):
             y, sr = sf.read(io.BytesIO(data), dtype="float32", always_2d=False)
@@ -46,8 +61,10 @@ def decode(data: bytes | str) -> tuple[np.ndarray, int]:
         if isinstance(data, str):
             with open(data, "rb") as fh:
                 data = fh.read()
-        y, sr = _decode_with_ffmpeg(data)
+        y, sr = _decode_with_ffmpeg(data, max_seconds)
     y = np.asarray(y, dtype=np.float32)
+    if max_seconds and sr and len(y) / sr > max_seconds:
+        raise AudioTooLong(f"{len(y) / sr:.0f} s")
     if y.ndim > 1:
         y = y.mean(axis=1)
     if sr != TARGET_SR:
