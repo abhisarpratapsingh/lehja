@@ -1,0 +1,61 @@
+# Civic services. A grievance helpline calls to close a complaint.
+# Closing on a tired, resigned "haan theek hai" is how complaints get marked solved when they are not.
+id: civic_grievance
+order: 2
+track: civic
+track_name: "Government helplines"
+title: "Grievance closure call"
+customer: "Ramesh Yadav, 63, Gonda"
+pronoun: he
+seller: "District grievance cell, complaint 4471"
+situation: >-
+  Ramesh complained that his old-age pension has not arrived for three months. The department
+  says it is paid. Before closing the complaint, the helpline must confirm he actually got it.
+stakes: "A complaint closed as solved while a pensioner still has no money."
+outcome_words: {issued: "closed the complaint as solved", paused: "kept the complaint open"}
+lines:
+  text_done: "Aapki shikayat band kar di gayi hai."
+  text_paused: "Shikayat review ke liye khuli rakhi gayi hai."
+  lehja_done: "Aapki shikayat band kar di gayi hai. Dhanyavaad."
+  lehja_paused: "Aapki shikayat khuli rahegi. Adhikari 3 din ke andar khud aapko call karenge."
+  handoff: "Main samajh sakti hoon. Shikayat band nahi hogi. Ek adhikari aaj hi aapse baat karenge."
+  private: "Kya koi aur aapko bata raha hai kya kehna hai? Aap apni baat khud boliye, shikayat aapki hai."
+  unclear: "Aapki awaaz se laga ki baat poori nahi hui."
+# The one moment this track turns on, shown on the track card and the landing page.
+moment:
+  say: "haan theek hai"
+  gloss: "Yes, fine. (tired, giving up)"
+  transcript: "satisfied; complaint closed"
+  lehja: "a worn-out yes; the complaint stays open"
+  tune: [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2]
+  end: q
+steps:
+  - id: identity
+    label: "Right complaint"
+    ask: "Namaste Ramesh ji, main zila shikayat kendra se bol rahi hoon. Aapki shikayat pension ke baare mein thi, sahi?"
+    explain: "Shikayat number 4471, vridhavastha pension teen mahine se nahi aayi."
+    try:
+      - {say: "haan ji wahi hai", how: "clear and steady"}
+  - id: received
+    label: "Money received"
+    ask: "Vibhag ke hisaab se pension bhej di gayi hai. Kya aapko paisa mil gaya?"
+    explain: "Agar passbook mein entry nahi hai, toh shikayat khuli rahegi."
+    answer: "Record mein 12 November ko teen mahine ki pension, 4,500 rupaye bheje gaye hain. Passbook mein na dikhe toh shikayat khuli rahegi."
+    try:
+      - {say: "aa gaya paisa", how: "as a question: has it come?"}
+      - {say: "haan aa gaya", how: "clear, if it really came"}
+      - {say: "nahi, abhi tak nahi aaya", how: "a clear no"}
+  - id: satisfied
+    label: "Satisfied with the fix"
+    ask: "Kya aap samadhan se santusht hain?"
+    explain: "Aap santusht nahi hain toh bataiye, hum ise band nahi karenge."
+    try:
+      - {say: "haan theek hai", how: "tired, flat, giving up"}
+  - id: close
+    label: "Close the complaint"
+    ask: "Kya hum shikayat band kar dein?"
+    sensitive: true
+    explain: "Band karne ke baad dobara kholne mein samay lagta hai. Pakka hone par hi haan kahiye."
+    try:
+      - {say: "haan kar dijiye", how: "any way you like"}
+      - {say: "unhone bola tha paise maange the", how: "to report a bribe demand"}

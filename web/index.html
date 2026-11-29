@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>lehja: the listening layer for voice AI</title>
+<meta name="description" content="lehja runs beside any speech-to-text and tells your voice agent when a yes is actually a question, a doubt, or someone else talking. Built for Hindi, Hinglish and English.">
+<meta property="og:title" content="lehja: the listening layer for voice AI">
+<meta property="og:description" content="Same words, opposite meaning. lehja hears the difference and tells your voice agent.">
+<meta property="og:image" content="brand/app-icon.svg">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/app-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#/hear" aria-label="lehja, home">
+    <svg class="brand-mark" viewBox="0 0 153 52" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-word">lehja</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#/hear" data-route="hear">Product</a>
+    <a href="#/tracks" data-route="tracks">Demo calls</a>
+    <a href="#/calibrate" data-route="calibrate">Your voice</a>
+    <a href="#/lab" data-route="lab">Accuracy</a>
+    <a href="#/build" data-route="build">Docs</a>
+  </nav>
+  <div class="top-end">
+    <label class="voice"><span class="sr">Measure against</span>
+      <select id="speaker" aria-label="Whose voice to measure against"><option value="">Any voice</option></select>
+    </label>
+    <a class="btn btn-sm" href="#try" data-scroll="try">Try it</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ======================= PRODUCT ======================= -->
+<section class="screen" id="hear" aria-labelledby="hear-h">
+
+  <div class="hero">
+    <h1 id="hear-h" class="hero-h">Your agent hears the words.<br><span class="soft">lehja hears how they were said.</span></h1>
+    <p class="hero-sub">lehja runs beside any speech-to-text and tells your voice agent when a <b>yes</b> is actually a question, a doubt, or someone else talking. Measured against each speaker's own voice, in Hindi, Hinglish and English.</p>
+    <div class="actions"><a class="btn" href="#try" data-scroll="try">Try it with your voice</a><a class="ghost" href="#/tracks">See a full call</a></div>
+  </div>
+
+  <figure class="demo" id="try" aria-describedby="demoNote">
+    <div class="demo-top">
+      <p class="said" id="said" lang="hi" aria-hidden="true"><span class="w">paise</span> <span class="w">aa</span> <span class="w">gaye</span><span class="punct" id="punct">.</span></p>
+    </div>
+
+    <div class="band" id="hearBand">
+      <div class="voice-tray" id="hearTray"></div>
+      <div class="orb-wrap">
+        <button class="orb" id="hearKey" aria-label="Hold to speak, or tap to start and tap again to stop." aria-describedby="hearHint"><span class="orb-dot"></span></button>
+        <p class="orb-hint" id="hearHint"><span class="h-idle">Hold, or tap to start<span class="kbd-hint">. Space works too</span></span><span class="h-latched">Tap again to stop</span></p>
+      </div>
+    </div>
+
+    <div class="readout" aria-live="polite">
+      <div class="ro">
+        <p class="ro-k">Speech-to-text</p>
+        <p class="ro-v" lang="hi" id="roText">paise aa gaye</p>
+        <p class="ro-n" id="roTextNote">The words come out the same both times.</p>
+      </div>
+      <div class="ro ro-lehja" id="roLehja">
+        <p class="ro-k">lehja</p>
+        <p class="ro-v" id="roHear">News: the money has arrived.</p>
+        <p class="ro-n" id="roWhy">The voice settles at the end.</p>
+      </div>
+    </div>
+
+    <div class="demo-bar">
+      <div class="words-row">
+        <label class="hero-words"><span>Words</span>
+          <input id="heroWords" value="paise aa gaye" autocomplete="off" spellcheck="false" lang="hi" aria-describedby="demoNote">
+        </label>
+        <select class="asr-lang" aria-label="Language of the words"><option value="hi-IN">हिंदी, Hinglish</option><option value="en-IN">English</option></select>
+        <select class="words-src" aria-label="Where the words come from"></select>
+      </div>
+      <div class="ro-act">
+        <button class="chip-btn" id="humBtn" type="button">Hear the tune</button>
+        <button class="chip-btn" id="drawBtn" type="button" aria-pressed="false">Draw a tune</button>
+        <label class="chip-btn file-btn">Upload a voice note<input type="file" id="noteFile" accept="audio/*,.ogg,.opus,.m4a,.mp3,.wav,.webm"></label>
+        <button class="chip-btn" id="replayBtn" type="button" hidden>Play my take</button>
+      </div>
+    </div>
+    <p class="demo-note" id="demoNote">Say <span lang="hi">“paise aa gaye”</span> as news, then as a question. Or type any words and say them. Microphone or words not working? <button class="linkish" type="button" data-check>Check this device</button>.</p>
+  </figure>
+
+  <section class="sec" aria-labelledby="why-h">
+    <div class="sec-head">
+      <h2 id="why-h">The same words can mean opposite things.</h2>
+      <p>In Hindi and Hinglish, a yes-or-no question is often word for word a statement. Only the tune changes. Speech-to-text keeps the words and drops the tune, so the agent writes down consent that was never given.</p>
+    </div>
+    <div class="pair">
+      <figure class="pair-card"><div class="tray-host" id="pairA"></div>
+        <figcaption><span class="pair-said" lang="hi">paanch saal hi bharna hai.</span><span class="pair-mean">“I only pay for five years.”</span><span class="pair-act">The agent confirms and moves on.</span></figcaption></figure>
+      <figure class="pair-card q"><div class="tray-host" id="pairB"></div>
+        <figcaption><span class="pair-said" lang="hi">paanch saal hi bharna hai?</span><span class="pair-mean">“Do I only pay for five years?”</span><span class="pair-act">With lehja, the agent answers her question first.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how-h">
+    <div class="sec-head">
+      <h2 id="how-h">It sits beside your speech-to-text, in front of your model.</h2>
+      <p>Nothing in your stack is replaced. lehja takes the audio your speech-to-text already hears and hands your agent what the transcript lost.</p>
+    </div>
+    <ol class="how">
+      <li>
+        <h3>Listen</h3>
+        <p>The same audio, from a phone line, an app microphone or a voice note. Words from Sarvam, Whisper, Wispr Flow or the browser.</p>
+        <div class="how-vis"><div class="tray-host" id="howA"></div></div>
+      </li>
+      <li>
+        <h3>Compare</h3>
+        <p>Pitch, timing, loudness and voice quality, measured against this speaker's own normal, learned in 30 seconds or during the call.</p>
+        <div class="how-vis how-band"><span class="how-norm">her normal</span><div class="tray-host" id="howB"></div></div>
+      </li>
+      <li>
+        <h3>Tell your agent</h3>
+        <p>The transcript comes back marked with what the voice added, and a careful next step.</p>
+        <div class="how-vis how-card">
+          <p class="hc-row"><span class="hc-k">Transcript</span><span lang="hi">paanch saal hi bharna hai</span></p>
+          <p class="hc-row"><span class="hc-k">lehja</span><span><span class="dot-q" aria-hidden="true"></span>A question, not a confirmation</span></p>
+          <p class="hc-row"><span class="hc-k">Next step</span><span>Answer it before moving on</span></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="hears-h">
+    <div class="sec-head">
+      <h2 id="hears-h">Eight things a transcript cannot carry.</h2>
+      <p>Each one comes with a probability, the reason in plain words, and the seconds of audio it came from. Short or noisy audio makes lehja say less, never guess more.</p>
+    </div>
+    <ul class="signals" id="signals">
+      <li data-sig="rise"><h3>A question that reads like a statement</h3><p>The ending breaks above the sentence's own line, even by one semitone.</p></li>
+      <li data-sig="yes"><h3>What kind of yes</h3><p>Clear, reluctant, or unsure. A clear no is never read as consent.</p></li>
+      <li data-sig="gap"><h3>Hesitation</h3><p>Longer pauses, slowing down, fillers and hedges like <span lang="hi">“pata nahi”</span>.</p></li>
+      <li data-sig="flat"><h3>Flat or heated</h3><p>Energy, tune and pace far from this speaker's normal.</p></li>
+      <li data-sig="mix"><h3>Words and voice disagree</h3><p><span lang="hi">“Badhiya”</span> said with a sigh.</p></li>
+      <li data-sig="two"><h3>Someone else talking</h3><p>A second voice nearby, prompting the answer.</p></li>
+      <li data-sig="even"><h3>A script being read</h3><p>Rhythm far more even than this person's own speech.</p></li>
+      <li data-sig="peak"><h3>The stressed word</h3><p>The word they leaned on, and what it was about.</p></li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="use-h">
+    <div class="sec-head">
+      <h2 id="use-h">Any call where a misheard yes costs someone.</h2>
+      <p>Money, care, a pension, a lesson. Tap a tune to hear it, or play the call as the caller.</p>
+    </div>
+    <ol class="moments" id="moments" aria-label="Use cases"></ol>
+  </section>
+
+  <section class="sec trust" aria-labelledby="trust-h">
+    <div class="trust-law">
+      <h2 id="trust-h" class="law">The First Law: tone can only add care. It can never take service away.</h2>
+    </div>
+    <div class="trust-cols">
+      <div><h3>Care only, in code</h3><p>lehja can slow down, confirm, answer a question or hand over to a person. Denying service, ending a call, changing a price or labelling someone are refused by the engine itself.</p></div>
+      <div><h3>Your voice stays yours</h3><p>A voice profile takes 30 seconds and lives on the speaker's device. Recordings are not stored. Speech can even be turned into words on the device itself.</p></div>
+      <div><h3>Fast enough for a live call</h3><p>A turn is read in about a fifth of a second and runs beside speech-to-text, not after it, so your agent never waits on lehja.</p></div>
+    </div>
+  </section>
+
+  <section class="sec builders" aria-labelledby="dev-h">
+    <div class="sec-head">
+      <h2 id="dev-h">One request beside the one you already make.</h2>
+      <p>REST for a turn, a WebSocket for live pitch while someone speaks, and a drop-in wrapper that adds lehja to any chat model's prompt. Python and JavaScript clients.</p>
+      <div class="actions"><a class="btn" href="#/build">Read the docs</a><a class="ghost" href="#/lab">Measure accuracy</a></div>
+    </div>
+    <figure class="stack" aria-label="Where lehja sits">
+      <div class="stack-row"><span class="stack-k">Voice in</span><ul class="chips"><li>Phone and IVR</li><li>App microphone</li><li>WhatsApp voice notes</li></ul></div>
+      <div class="stack-row"><span class="stack-k">Words</span><ul class="chips"><li>Sarvam AI</li><li>Whisper</li><li>Wispr Flow</li><li>Browser</li></ul></div>
+      <div class="stack-row stack-core"><span class="stack-k">How it was said</span><span class="stack-lehja"><svg viewBox="0 0 153 52" aria-hidden="true"><use href="#mark"/></svg>lehja</span></div>
+      <div class="stack-row"><span class="stack-k">Decides</span><ul class="chips"><li>Any LLM</li><li>Your agent's flow</li><li>A person, when it matters</li></ul></div>
+    </figure>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <svg class="close-mark" viewBox="0 0 153 52" aria-hidden="true"><use href="#mark"/></svg>
+    <h2 id="close-h">Hear the difference in your own voice.</h2>
+    <div class="actions"><a class="btn btn-light" href="#try" data-scroll="try">Try it with your voice</a><a class="ghost ghost-light" href="#/tracks">See a full call</a></div>
+  </section>
+</section>
+
+<!-- ======================= FIVE CALLS ======================= -->
+<section class="screen" id="tracks" aria-labelledby="tracks-h">
+  <div class="page-head">
+    <h1 id="tracks-h" class="display small">Play the caller.<br><span class="soft">Watch both agents write it down.</span></h1>
+    <p class="lede">Two agents follow the same script. One reads only the transcript; the other also has lehja. Answer in your own voice and see what each one records as agreed.</p>
+  </div>
+  <ol class="moments big" id="trackList" aria-label="Demo calls"></ol>
+</section>
+
+<!-- ======================= THE CALL ======================= -->
+<section class="screen" id="call" aria-labelledby="call-h">
+  <div class="call-head">
+    <a class="back" href="#/tracks">All demo calls</a>
+    <p class="eyebrow-line" id="callTrack"></p>
+    <h1 id="call-h" class="display small"></h1>
+    <p class="who" id="callWho"></p>
+    <p class="lede" id="callSituation"></p>
+    <p class="stakes" id="callStakes"></p>
+  </div>
+
+  <div class="ledger" aria-label="What each agent has written down as understood">
+    <div class="lane-row"><span class="lane-name">Transcript only</span><ol class="steps" id="stepsText"></ol></div>
+    <div class="lane-row"><span class="lane-name">With lehja</span><ol class="steps" id="stepsLehja"></ol></div>
+  </div>
+
+  <div class="console" id="console">
+    <div class="ask">
+      <p class="ask-label">The agent asks</p>
+      <p class="ask-text" id="askText" lang="hi"></p>
+      <div class="try" id="tryBox">
+        <p class="ask-label">Ways to answer (click one to use its words)</p>
+        <ul class="try-list" id="tryList"></ul>
+      </div>
+    </div>
+    <div class="speak">
+      <div class="band compact" id="callBand">
+        <div class="voice-tray" id="callTray"></div>
+        <div class="orb-wrap">
+          <button class="orb" id="callKey" aria-label="Hold to answer, or tap to start and tap again to stop." aria-describedby="callHint"><span class="orb-dot"></span></button>
+          <p class="orb-hint" id="callHint"><span class="h-idle">Hold, or tap to answer<span class="kbd-hint">. Space works too</span></span><span class="h-latched">Tap again to stop</span></p>
+        </div>
+      </div>
+      <div class="words-row">
+        <select class="asr-lang" aria-label="Language of the words"><option value="hi-IN">हिंदी, Hinglish</option><option value="en-IN">English</option></select>
+        <select class="words-src" aria-label="Where the words come from"></select>
+        <button class="linkish small" type="button" data-check>Check this device</button>
+      </div>
+      <label class="words"><span>What you said <em>(correct it if the words came out wrong)</em></span>
+        <input id="callWords" autocomplete="off" spellcheck="false" lang="hi" placeholder="Your words appear here as you speak">
+      </label>
+    </div>
+  </div>
+
+  <ol class="turns" id="turns" aria-live="polite"></ol>
+
+  <div class="end" id="callEnd" hidden></div>
+</section>
+
+<!-- ======================= YOUR VOICE ======================= -->
+<section class="screen" id="calibrate" aria-labelledby="cal-h">
+  <div class="page-head">
+    <h1 id="cal-h" class="display small">Thirty seconds<br><span class="soft">to learn your normal.</span></h1>
+    <p class="lede">A deep voice is not angry and a slow speaker is not unsure. Read four short lines and lehja learns how you sound when nothing is wrong.</p>
+    <p class="note">Your profile is saved on this device. Recordings are not kept. <a href="#/lab">Measure accuracy on your voice</a></p>
+  </div>
+  <div class="cal">
+    <label class="name-field"><span>Your name</span><input id="calName" autocomplete="off" placeholder="e.g. asha" maxlength="32"></label>
+    <ol class="cal-steps" id="calSteps"></ol>
+    <div class="cal-stage">
+      <p class="ask-label" id="calWhy"></p>
+      <p class="cal-say" id="calSay" lang="hi"></p>
+      <div class="band compact" id="calBand">
+        <div class="voice-tray" id="calTray"></div>
+        <div class="orb-wrap">
+          <button class="orb" id="calKey" aria-label="Hold to record this line" aria-describedby="calHint"><span class="orb-dot"></span></button>
+          <p class="orb-hint" id="calHint"><span class="h-idle">Hold, or tap, while you read</span><span class="h-latched">Tap again to stop</span></p>
+        </div>
+      </div>
+      <div class="cal-check" id="calCheck" aria-live="polite" hidden></div>
+      <div class="cal-actions"><button class="ghost" id="calRedo" hidden>Redo the previous line</button></div>
+    </div>
+    <div class="signature" id="signature" hidden></div>
+  </div>
+</section>
+
+<!-- ======================= TEST IT (lab) ======================= -->
+<section class="screen" id="lab" aria-labelledby="lab-h">
+  <div class="page-head">
+    <h1 id="lab-h" class="display small">Measure it<br><span class="soft">on your own voice.</span></h1>
+    <p class="lede">Say the same words two ways and see, clip by clip, whether lehja tells them apart. Recordings stay in this browser until you download them.</p>
+  </div>
+  <div class="lab">
+    <div class="lab-setup">
+      <label class="name-field"><span>Who is speaking</span><input id="labName" autocomplete="off" placeholder="e.g. asha" maxlength="32"></label>
+      <label class="name-field small"><span>Pairs per test</span>
+        <select id="labRounds"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option></select></label>
+      <p class="note">Calibrate first on <a href="#/calibrate">Your voice</a> and pick it in the header, and lehja measures against your own normal.</p>
+    </div>
+    <div class="lab-tasks" id="labTasks" role="group" aria-label="Which difference to test">
+      <button class="chip-btn" data-task="question" aria-pressed="true">Question or statement</button>
+      <button class="chip-btn" data-task="agreement" aria-pressed="false">Sure yes or reluctant yes</button>
+      <button class="chip-btn" data-task="hesitation" aria-pressed="false">Sure or hesitant</button>
+      <button class="chip-btn" data-task="second_voice" aria-pressed="false">Alone or prompted</button>
+    </div>
+    <div class="cal-stage lab-stage">
+      <p class="ask-label" id="labProgress"></p>
+      <p class="cal-say" id="labLine" lang="hi"></p>
+      <p class="lab-how" id="labHow"></p>
+      <div class="band compact" id="labBand">
+        <div class="voice-tray" id="labTray"></div>
+        <div class="orb-wrap">
+          <button class="orb" id="labKey" aria-label="Hold to record this clip" aria-describedby="labHint"><span class="orb-dot"></span></button>
+          <p class="orb-hint" id="labHint"><span class="h-idle">Hold, or tap to record</span><span class="h-latched">Tap again to stop</span></p>
+        </div>
+      </div>
+      <div id="labResult" aria-live="polite"></div>
+    </div>
+    <div class="lab-results">
+      <div>
+        <h2>Results so far</h2>
+        <div id="labScore"></div>
+        <p class="note">Transcript only, at best: the words are the same both ways, so a system reading only the transcript gives one answer to every clip and can be right only on the larger half.</p>
+        <div class="actions"><button class="btn" id="labExport" disabled>Download recordings for the bench</button></div>
+        <p class="note small-print">One zip: the clips, a pairs.csv and your voice profile. Put it in <code>bench/</code> with <code>python bench/import_lab.py</code>, then <code>python bench/run_bench.py</code>.</p>
+      </div>
+      <div><h2>Every clip</h2><ol class="lab-log" id="labLog"></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BUILD ======================= -->
+<section class="screen" id="build" aria-labelledby="build-h">
+  <div class="page-head">
+    <h1 id="build-h" class="display small">Add lehja<br><span class="soft">beside your speech-to-text.</span></h1>
+    <p class="lede">Send the audio and the transcript you already have; get back how it was said. Self-hosted with one container and no keys, or call the hosted API.</p>
+  </div>
+
+  <figure class="flow" aria-labelledby="flow-cap">
+    <div class="flow-col">
+      <p class="flow-h">Any voice input</p>
+      <ul class="chips"><li>Wispr Flow</li><li>Phone and IVR bots</li><li>Browser dictation</li><li>WhatsApp voice notes</li><li>Your app's microphone</li></ul>
+    </div>
+    <div class="flow-core">
+      <p class="flow-h">lehja</p>
+      <ol class="core-steps">
+        <li><b>Measure</b> pitch, timing, loudness, voice quality</li>
+        <li><b>Compare</b> with this speaker's own normal</li>
+        <li><b>Hear</b> eight things a transcript cannot carry</li>
+        <li><b>Write</b> LML, JSON or W3C EmotionML</li>
+        <li><b>Act</b> with Reflex policies, care only</li>
+      </ol>
+    </div>
+    <div class="flow-col">
+      <p class="flow-h">Anything downstream</p>
+      <ul class="chips"><li>Any LLM, through one system-prompt line</li><li>Your agent's state machine</li><li>Evidence reports for audit</li><li>A person, when it matters</li></ul>
+    </div>
+    <figcaption id="flow-cap">lehja sits between the ear and the brain of a voice system. The words still come from whatever you use today.</figcaption>
+  </figure>
+
+  <div class="code-block">
+    <div class="tabs" role="tablist" aria-label="Ways to call lehja" id="codeTabs"></div>
+    <pre class="code" id="codeBody" tabindex="0"></pre>
+  </div>
+
+  <div class="build-grid">
+    <div>
+      <h2>What the model receives</h2>
+      <pre class="code small" id="lmlSample"></pre>
+      <p class="note">LML wraps the transcript. Every tag carries a probability and points back to seconds of audio. <code>words="yes"</code> is what the text alone says; the tags say how it was said. The same result exports to W3C EmotionML.</p>
+      <h2 class="mt">The one line your model needs</h2>
+      <pre class="code small" id="hintLine">Loading...</pre>
+      <p class="note"><code>/api/lml/wrap</code> adds it to your system prompt for you.</p>
+    </div>
+    <div>
+      <h2>Check a take before you trust it</h2>
+      <p class="note"><code>POST /api/check</code> tells you whether a recording is good enough to measure: too faint against the room, clipped, too short, too noisy, or a question that did not rise. Every analysis also returns this as <code>take</code>, so your agent can ask for a repeat instead of guessing.</p>
+      <h2 class="mt" id="law">The rule it cannot break</h2>
+      <p class="law small">Tone can only add care. It can never take service away.</p>
+      <p class="note">Allowed: answer as a question, confirm, slow down, simplify, offer another language, reassure, pause a risky step, ask to speak privately, hand to a person. Refused in code: deny service, end the call, lower priority, change a price, label someone a fraudster.</p>
+    </div>
+  </div>
+
+
+  <div class="build-grid">
+    <div>
+      <h2 id="words-doc">Where the words come from</h2>
+      <p class="note">lehja measures the voice itself. The words are context, and every source is optional. In order: the browser's own speech recognition, live while you speak (Chrome, Edge, Safari, Android); the server's speech to text after the take, when the host sets a key (<code>SARVAM_API_KEY</code> for Sarvam AI's code-mixed Hindi and English, <code>GROQ_API_KEY</code> for Whisper large v3, or <code>WISPR_API_KEY</code>); Whisper running on the device, opt in, nothing leaves the phone; or typing. Firefox has no speech recognition, so it uses the server, the device or the box. <code>POST /api/transcribe</code> answers <code>provider: null</code> with no key set, never an error.</p>
+      <h2 class="mt" id="latency">Latency</h2>
+      <p class="note">lehja reads a two-second turn in about 0.2 s on a laptop CPU (the test suite fails above 0.8 s). It runs in parallel with speech-to-text, so the added wait before your agent replies is the larger of the two, not the sum. For live use, <code>WS /ws/listen</code> streams pitch every 0.25 s while the person is still talking. Every response carries <code>Server-Timing</code> so you can measure it in your own stack.</p>
+    </div>
+    <div>
+      <h2 id="privacy">Privacy</h2>
+      <p class="note">Voice profiles are kept on the speaker's device and sent with each request; the hosted API does not store them or the recordings. Self-hosted, everything stays on your server. Server speech to text is off unless you set a key, and on-device recognition sends nothing anywhere.</p>
+      <h2 class="mt" id="limits">Honest limits</h2>
+      <p class="note">The detectors are explainable rules on acoustic measurements, tested on generated voices with known answers. Accuracy on recorded voices comes only from pairs in the accuracy lab; until those exist, lehja makes no accuracy claim. Two speakers with similar pitch can be missed. lehja hears meaning (asked, unsure, prompted), not personality, and is not for hiring, grading or monitoring people.</p>
+    </div>
+  </div>
+  <div class="bench-wrap" id="benchWrap" hidden>
+    <h2>Accuracy on recorded voices</h2>
+    <p class="note">Same words said two ways by people, recorded in the lab. A system reading only the transcript can be right on at most half. Measure your own voice in the <a href="#/lab">accuracy lab</a>.</p>
+    <div id="bench"></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-brand">
+    <a class="brand" href="#/hear" aria-label="lehja, home"><svg class="brand-mark" viewBox="0 0 153 52" aria-hidden="true"><use href="#mark"/></svg><span class="brand-word">lehja</span></a>
+    <p><span lang="hi">लहजा</span> (lehja): the way something is said.</p>
+  </div>
+  <nav class="foot-cols" aria-label="Footer">
+    <div><p class="foot-h">Product</p><a href="#/hear">Overview</a><a href="#/tracks">Demo calls</a><a href="#/calibrate">Your voice</a><a href="#/lab">Accuracy lab</a></div>
+    <div><p class="foot-h">Developers</p><a href="#/build">Docs</a><a href="/docs">API reference</a><button class="linkish" type="button" data-check>Check this device</button></div>
+    <div><p class="foot-h">Trust</p><a href="#/build" data-scroll-doc="law">The First Law</a><a href="#/build" data-scroll-doc="privacy">Privacy</a><a href="#/build" data-scroll-doc="limits">Honest limits</a></div>
+  </nav>
+  <p class="foot-legal">lehja and the lehja mark are trademarks of their owner. Source available under the licence in the repository.</p>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <div class="doc" id="doc"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 153 52"><g transform="translate(-2 -2)"><path class="mk-ink" d="M2.8 34A6.2 6.2 0 1 1 15.2 34A6.2 6.2 0 1 1 2.8 34ZM13.49 38.27L12.86 29.15C15.4 31.17 14.23 32.58 20.76 32.13C30.22 31.48 28.17 29.45 31.32 25.96L32.22 38.9C28.61 35.87 30.36 33.58 20.9 34.24C14.38 34.69 15.73 35.92 13.49 38.27ZM29 32A9 9 0 1 1 47 32A9 9 0 1 1 29 32ZM46.08 35.96L41.05 23.53C45.66 25.19 44.64 27.36 53.81 23.65C65.2 19.03 62.27 17.79 64.85 12.27L71.01 27.47C65.32 25.29 66.55 22.37 55.16 26.98C46 30.7 48.24 31.55 46.08 35.96ZM63.8 17A11.2 11.2 0 1 1 86.2 17A11.2 11.2 0 1 1 63.8 17ZM67.24 25.08L85.35 12.73C87 16.73 87.89 19.02 90.84 23.9C93.52 28.33 94.73 30.18 97.19 33.26L82.03 43.59C80.06 40.19 78.78 38.38 75.63 34.26C72.18 29.73 70.36 28.07 67.24 25.08ZM80.8 39A9.2 9.2 0 1 1 99.2 39A9.2 9.2 0 1 1 80.8 39ZM97.28 44.62L95.45 31.59C99.31 34.43 97.78 36.68 107.35 35.33C115.27 34.22 113.58 32.88 116.05 29.78L117.58 40.68C114.35 38.38 115.61 36.63 107.69 37.74C98.11 39.09 100.21 40.83 97.28 44.62ZM114.4 34.5A7.6 7.6 0 1 1 129.6 34.5A7.6 7.6 0 1 1 114.4 34.5Z"/><circle class="mk-dot" cx="146" cy="34" r="7"/></g></symbol>
+  <symbol id="i-rise" viewBox="0 0 36 14"><path d="M1.8 10A3.2 3.2 0 1 1 8.2 10A3.2 3.2 0 1 1 1.8 10ZM7.09 12.42L7.09 7.58C8.15 8.5 7.67 8.88 10.5 8.88C13.33 8.88 12.85 8.5 13.91 7.58L13.91 12.42C12.85 11.5 13.33 11.12 10.5 11.12C7.67 11.12 8.15 11.5 7.09 12.42ZM12.8 10A3.2 3.2 0 1 1 19.2 10A3.2 3.2 0 1 1 12.8 10Z"/><path fill="#F38B2B" d="M25.8 4.5A4.2 4.2 0 1 1 34.2 4.5A4.2 4.2 0 1 1 25.8 4.5Z"/></symbol>
+  <symbol id="i-fall" viewBox="0 0 36 14"><path d="M2 4A3 3 0 1 1 8 4A3 3 0 1 1 2 4ZM6.23 6.73L7.38 2.17C8.39 3.49 7.81 3.62 11.06 4.43C14.52 5.3 14.05 4.84 15.65 4.1L14.45 8.93C13.38 7.51 14.01 7.34 10.55 6.47C7.3 5.66 7.75 6.05 6.23 6.73ZM13.8 7A3.2 3.2 0 1 1 20.2 7A3.2 3.2 0 1 1 13.8 7ZM18.25 9.95L19.56 5.08C20.66 6.54 20.02 6.65 23.59 7.62C27.38 8.63 26.86 8.16 28.65 7.38L27.26 12.52C26.11 10.95 26.8 10.8 23.01 9.78C19.44 8.82 19.93 9.23 18.25 9.95ZM26.6 10.5A3.4 3.4 0 1 1 33.4 10.5A3.4 3.4 0 1 1 26.6 10.5Z"/></symbol>
+  <symbol id="i-flat" viewBox="0 0 36 14"><path d="M1.8 7A3.2 3.2 0 1 1 8.2 7A3.2 3.2 0 1 1 1.8 7ZM7.07 9.44L7.07 4.56C8.33 5.63 7.75 6.09 11.07 6.09C13.78 6.09 13.33 5.8 14.38 4.97L14.38 9.03C13.33 8.2 13.78 7.91 11.07 7.91C7.75 7.91 8.33 8.37 7.07 9.44ZM13.4 7A2.6 2.6 0 1 1 18.6 7A2.6 2.6 0 1 1 13.4 7ZM17.64 9.02L17.64 4.98C18.9 6.01 18.38 6.3 21.65 6.3C24.19 6.3 23.79 6.16 24.8 5.4L24.8 8.6C23.79 7.84 24.19 7.7 21.65 7.7C18.38 7.7 18.9 7.99 17.64 9.02ZM24 7A2 2 0 1 1 28 7A2 2 0 1 1 24 7ZM27.27 8.54L27.27 5.46C28.14 6.17 27.75 6.48 30 6.48C31.7 6.48 31.42 6.32 32.09 5.81L32.09 8.19C31.42 7.68 31.7 7.53 30 7.53C27.75 7.53 28.14 7.83 27.27 8.54ZM31.5 7A1.5 1.5 0 1 1 34.5 7A1.5 1.5 0 1 1 31.5 7Z"/></symbol>
+  <symbol id="i-two" viewBox="0 0 36 14"><path d="M1.8 7A4.2 4.2 0 1 1 10.2 7A4.2 4.2 0 1 1 1.8 7ZM9.07 9.86L9.07 4.14C9.81 4.93 9.05 5.95 11.25 5.95C12.79 5.95 12.36 5.39 12.91 4.85L12.91 9.15C12.36 8.61 12.79 8.05 11.25 8.05C9.05 8.05 9.81 9.07 9.07 9.86ZM12 7A3 3 0 1 1 18 7A3 3 0 1 1 12 7Z"/><path opacity=".4" d="M24.4 8A2.6 2.6 0 1 1 29.6 8A2.6 2.6 0 1 1 24.4 8ZM28.87 9.8L28.87 6.2C29.37 6.72 28.94 7.3 30.39 7.3C31.5 7.3 31.22 6.94 31.61 6.56L31.61 9.44C31.22 9.06 31.5 8.7 30.39 8.7C28.94 8.7 29.37 9.28 28.87 9.8ZM31 8A2 2 0 1 1 35 8A2 2 0 1 1 31 8Z"/></symbol>
+  <symbol id="i-any" viewBox="0 0 36 14"><path d="M1.8 7A3.2 3.2 0 1 1 8.2 7A3.2 3.2 0 1 1 1.8 7ZM7.04 9.47L7.04 4.53C8.28 5.56 7.76 5.88 11 5.88C14.24 5.88 13.72 5.56 14.96 4.53L14.96 9.47C13.72 8.44 14.24 8.12 11 8.12C7.76 8.12 8.28 8.44 7.04 9.47ZM13.8 7A3.2 3.2 0 1 1 20.2 7A3.2 3.2 0 1 1 13.8 7ZM19.04 9.47L19.04 4.53C20.28 5.56 19.76 5.88 23 5.88C26.24 5.88 25.72 5.56 26.96 4.53L26.96 9.47C25.72 8.44 26.24 8.12 23 8.12C19.76 8.12 20.28 8.44 19.04 9.47ZM25.8 7A3.2 3.2 0 1 1 32.2 7A3.2 3.2 0 1 1 25.8 7Z"/></symbol>
+  <symbol id="i-gap" viewBox="0 0 36 14"><path d="M0.8 7A3.2 3.2 0 1 1 7.2 7A3.2 3.2 0 1 1 0.8 7ZM6.27 9.26L6.27 4.74C6.95 5.43 6.45 6.09 8.41 6.09C10.01 6.09 9.64 5.65 10.22 5.11L10.22 8.89C9.64 8.35 10.01 7.91 8.41 7.91C6.45 7.91 6.95 8.57 6.27 9.26ZM9.4 7A2.6 2.6 0 1 1 14.6 7A2.6 2.6 0 1 1 9.4 7ZM21.4 7A2.6 2.6 0 1 1 26.6 7A2.6 2.6 0 1 1 21.4 7ZM25.78 8.89L25.78 5.11C26.36 5.65 25.99 6.09 27.59 6.09C29.55 6.09 29.05 5.43 29.73 4.74L29.73 9.26C29.05 8.57 29.55 7.91 27.59 7.91C25.99 7.91 26.36 8.35 25.78 8.89ZM28.8 7A3.2 3.2 0 1 1 35.2 7A3.2 3.2 0 1 1 28.8 7Z"/></symbol>
+  <symbol id="i-even" viewBox="0 0 36 14"><path d="M1.6 7A2.4 2.4 0 1 1 6.4 7A2.4 2.4 0 1 1 1.6 7ZM5.51 8.86L5.51 5.14C6.5 5.94 6.09 6.16 8.65 6.16C11.21 6.16 10.8 5.94 11.79 5.14L11.79 8.86C10.8 8.06 11.21 7.84 8.65 7.84C6.09 7.84 6.5 8.06 5.51 8.86ZM10.9 7A2.4 2.4 0 1 1 15.7 7A2.4 2.4 0 1 1 10.9 7ZM14.81 8.86L14.81 5.14C15.8 5.94 15.39 6.16 17.95 6.16C20.51 6.16 20.1 5.94 21.09 5.14L21.09 8.86C20.1 8.06 20.51 7.84 17.95 7.84C15.39 7.84 15.8 8.06 14.81 8.86ZM20.2 7A2.4 2.4 0 1 1 25 7A2.4 2.4 0 1 1 20.2 7ZM24.11 8.87L24.11 5.13C25.11 5.94 24.7 6.16 27.3 6.16C29.9 6.16 29.49 5.94 30.49 5.13L30.49 8.87C29.49 8.06 29.9 7.84 27.3 7.84C24.7 7.84 25.11 8.06 24.11 8.87ZM29.6 7A2.4 2.4 0 1 1 34.4 7A2.4 2.4 0 1 1 29.6 7Z"/></symbol>
+  <symbol id="i-peak" viewBox="0 0 36 14"><path d="M2.6 9A2.4 2.4 0 1 1 7.4 9A2.4 2.4 0 1 1 2.6 9ZM6.78 10.61L6.05 6.84C7.11 7.36 6.74 7.81 9.06 7.36C13.86 6.44 12.55 5.4 14.02 3.47L15.42 10.79C13.35 9.54 14.17 8.09 9.37 9.01C7.05 9.46 7.57 9.74 6.78 10.61ZM13 6.5A5 5 0 1 1 23 6.5A5 5 0 1 1 13 6.5ZM20.58 10.79L21.98 3.47C23.45 5.4 22.14 6.44 26.94 7.36C29.26 7.81 28.89 7.36 29.95 6.84L29.22 10.61C28.43 9.74 28.95 9.46 26.63 9.01C21.83 8.09 22.65 9.54 20.58 10.79ZM28.6 9A2.4 2.4 0 1 1 33.4 9A2.4 2.4 0 1 1 28.6 9Z"/></symbol>
+</svg>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

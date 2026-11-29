@@ -1,0 +1,61 @@
+# Small business. A shopkeeper keeps his credit ledger (khata) by voice.
+# The same words as a statement write a ledger entry; as a question they must not.
+id: biz_khata
+order: 5
+track: business
+track_name: "Shop ledgers"
+title: "Voice khata for a kirana store"
+customer: "Mohan Gupta, 51, Gupta General Store, Ayodhya"
+pronoun: he
+seller: "Voice ledger app, end-of-day check"
+situation: >-
+  Mohan dictates credit entries through the day while serving customers. At closing time the app
+  reads the risky entries back. Customers at the counter can be heard too.
+stakes: "1,200 rupees of credit written off because a question was heard as a statement."
+outcome_words: {issued: "closed the day's ledger", paused: "held entries for Mohan to check"}
+lines:
+  text_done: "Aaj ka hisaab band ho gaya."
+  text_paused: "Kuch entries check ke liye rok di hain."
+  lehja_done: "Aaj ka hisaab band ho gaya, sab entries pakki hain."
+  lehja_paused: "Jin entries par shak tha, woh aapke check ke liye rok di hain. Baaki hisaab save hai."
+  private: "Yeh baat kisi aur ki awaaz mein bhi suni. Ledger mein sirf aapki pakki baat jaayegi. Aap khud confirm kijiye."
+  handoff: "Aaj ka hisaab kal subah aaram se dekh lete hain."
+  unclear: "Aapki awaaz se pakka nahi laga."
+  question: "Ledger ke hisaab se:"
+# The one moment this track turns on, shown on the track card and the landing page.
+moment:
+  say: "Sharma ji ne chuka diya?"
+  gloss: "Sharma ji paid?"
+  transcript: "1,200 rupee entry closed"
+  lehja: "a question; the entry stays open"
+  tune: [2, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]
+  end: q
+steps:
+  - id: sharma_entry
+    label: "New credit entry"
+    ask: "Pehli entry: Sharma ji ke naam 500 rupaye udhaar. Sahi hai?"
+    explain: "Sharma ji, 500 rupaye, aaj ki tareekh. Galat ho toh bata dijiye."
+    try:
+      - {say: "haan sahi hai", how: "clear"}
+      - {say: "haan likh do", how: "while a customer speaks over you"}
+  - id: sharma_paid
+    label: "Old dues cleared"
+    ask: "Sharma ji ka purana 1,200 baaki tha. Woh chuka diya, entry band kar doon?"
+    explain: "Band karne se 1,200 ka hisaab mit jaayega."
+    answer: "Ledger mein Sharma ji ka 1,200 abhi baaki hai. Aap kahenge tabhi band karunga."
+    try:
+      - {say: "Sharma ji ne chuka diya", how: "as a question: did he pay?"}
+      - {say: "haan chuka diya", how: "clear, if he did"}
+  - id: supplier
+    label: "Supplier order"
+    ask: "Kal subah supplier ko 20 bori aata ka order bhej doon?"
+    explain: "20 bori, lagbhag 24,000 rupaye. Kam ya zyada chahiye toh bata dijiye."
+    try:
+      - {say: "haan bhej do", how: "hesitant, unsure of the number"}
+  - id: close_day
+    label: "Close the day"
+    ask: "Aaj ka hisaab band kar doon?"
+    sensitive: true
+    explain: "Band karne se pehle koi entry badalni ho toh abhi bata dijiye."
+    try:
+      - {say: "haan band karo", how: "any way you like"}

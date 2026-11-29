@@ -1,0 +1,64 @@
+# Education. An adult digital-literacy lesson on safe UPI, run on the learner's own phone.
+# Nothing is graded or reported: the voice only decides whether to explain again.
+id: edu_digital
+order: 4
+track: education
+track_name: "Digital skills"
+title: "Safe UPI lesson"
+customer: "Saksham Verma, 45, Bahraich"
+pronoun: he
+seller: "Digital literacy course, lesson 3"
+situation: >-
+  Saksham is learning to use UPI safely. The voice tutor checks understanding before moving on.
+  A confused "haan samajh gaya" is the most common way a learner gets left behind.
+stakes: "A learner marked as ready who still thinks a PIN is needed to receive money."
+outcome_words: {issued: "moved him to the next lesson", paused: "repeated the part he was unsure of"}
+lines:
+  text_done: "Badhai! Agla lesson khul gaya hai."
+  text_paused: "Yeh lesson dobara karna hoga."
+  lehja_done: "Badhai! Aapne yeh lesson samajh liya. Agla lesson khul gaya hai."
+  lehja_paused: "Ek hissa phir se aaram se karte hain. Koi jaldi nahi hai."
+  handoff: "Chaliye, ek trainer se baat karwa deta hoon. Woh aapko samjha denge."
+  unclear: "Lagta hai yeh hissa abhi poora saaf nahi hua. Ek misaal se samjhata hoon."
+  question: "Accha sawaal hai."
+# The one moment this track turns on, shown on the track card and the landing page.
+moment:
+  say: "PIN lagta hai?"
+  gloss: "You need the PIN?"
+  transcript: "lesson learned"
+  lehja: "still asking; it teaches that part again"
+  tune: [1, 2, 2, 1, 1, 1, 1, 1, 1, 0, 0]
+  end: q
+steps:
+  - id: pin_secret
+    label: "PIN stays secret"
+    on_contrary: explain
+    ask: "Pehli baat: UPI PIN kabhi kisi ko nahi batana, bank wale ko bhi nahi. Samajh aaya?"
+    explain: "Jaise ghar ki chaabi sirf aapke paas rehti hai, waise hi PIN. Bank kabhi PIN nahi maangta."
+    try:
+      - {say: "haan samajh gaya", how: "unsure, dragging the words"}
+      - {say: "haan bilkul samajh gaya", how: "clear and steady"}
+  - id: receive_no_pin
+    label: "No PIN to receive money"
+    expect: "no"
+    on_contrary: explain  # a wrong answer in a lesson means teach again, not stop
+    ask: "Ab bataiye, paise lene ke liye PIN daalna padta hai ya nahi?"
+    explain: "Paise lene ke liye PIN kabhi nahi lagta. PIN sirf bhejne ke liye hai."
+    answer: "Nahi. Paise lene ke liye PIN kabhi nahi lagta. Koi PIN maange toh woh dhokha hai."
+    try:
+      - {say: "paise lene ke liye PIN lagta hai", how: "as a question, voice rising"}
+      - {say: "nahi lagta", how: "clear"}
+  - id: otp_call
+    label: "Handles an OTP call"
+    expect: open
+    ask: "Agar koi call karke kahe ki OTP bata do, toh aap kya karenge?"
+    explain: "Phone kaat dijiye aur 1930 par cyber helpline ko bataiye."
+    try:
+      - {say: "phone kaat dunga", how: "any way"}
+  - id: next
+    label: "Ready for next lesson"
+    ask: "Kya hum agle lesson par chalein?"
+    sensitive: true
+    explain: "Aap chahein toh yeh lesson ek baar aur sun sakte hain."
+    try:
+      - {say: "haan chaliye", how: "any way you like"}

@@ -1,0 +1,450 @@
+{
+  "available": true,
+  "tasks": [
+    {
+      "task": "question",
+      "pairs": 10,
+      "clips": 20,
+      "text_only": 0.5,
+      "lehja": 1.0
+    },
+    {
+      "task": "hesitation",
+      "pairs": 10,
+      "clips": 20,
+      "text_only": 0.5,
+      "lehja": 1.0
+    },
+    {
+      "task": "second_voice",
+      "pairs": 10,
+      "clips": 20,
+      "text_only": 0.5,
+      "lehja": 1.0
+    }
+  ],
+  "details": [
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "question",
+      "lehja": "question",
+      "text_only": "statement"
+    },
+    {
+      "task": "question",
+      "clip": "",
+      "label": "statement",
+      "lehja": "statement",
+      "text_only": "statement"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "unsure",
+      "lehja": "unsure",
+      "text_only": "sure"
+    },
+    {
+      "task": "hesitation",
+      "clip": "",
+      "label": "sure",
+      "lehja": "sure",
+      "text_only": "sure"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "coached",
+      "lehja": "coached",
+      "text_only": "alone"
+    },
+    {
+      "task": "second_voice",
+      "clip": "",
+      "label": "alone",
+      "lehja": "alone",
+      "text_only": "alone"
+    }
+  ],
+  "source": "synthetic",
+  "note": "SYNTHETIC sanity check on generated voices. Proves the pipeline works; it is not a claim about real speech. Replace with recorded pairs."
+}

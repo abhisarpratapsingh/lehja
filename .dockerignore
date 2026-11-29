@@ -1,0 +1,11 @@
+**/__pycache__
+**/.pytest_cache
+core/data
+.git
+.venv
+venv
+bench/clips
+.env
+bench/baselines
+video
+.vercel

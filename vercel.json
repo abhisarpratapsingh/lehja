@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.venv/**,core/tests/**,bench/clips/**,bench/baselines/**,docs/**,sdk/**,**/__pycache__/**,**/*.pyc,Dockerfile,docker-compose.yml}"
+    }
+  },
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "microphone=(self), camera=(), geolocation=()" }
+    ] }
+  ]
+}

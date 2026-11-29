@@ -1,0 +1,23 @@
+services:
+  lehja:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # all optional, see .env.example: the app starts and works with none of them
+      - WISPR_API_KEY=${WISPR_API_KEY:-}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - LEHJA_API_KEYS=${LEHJA_API_KEYS:-}
+      - LEHJA_SITE_ORIGINS=${LEHJA_SITE_ORIGINS:-}
+      - LEHJA_RATE_DEMO=${LEHJA_RATE_DEMO:-40}
+      - LEHJA_RATE_KEY=${LEHJA_RATE_KEY:-600}
+      - LEHJA_IP_HEADER=${LEHJA_IP_HEADER:-}
+      - LEHJA_STT=${LEHJA_STT:-sarvam,groq,wispr}
+    volumes:
+      - lehja-data:/app/data   # saved voice baselines survive restarts
+    restart: unless-stopped
+
+volumes:
+  lehja-data:

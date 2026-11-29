@@ -1,0 +1,64 @@
+# Everyday access. Pre-issuance verification call for a life policy sold at a bank branch.
+# Both agents run the SAME script and the SAME keyword checks on the transcript.
+# The only difference: the Lehja agent also receives the tone channel.
+id: pivc_insurance
+order: 1
+track: everyday
+track_name: "Insurance and banking"
+title: "Insurance verification call"
+customer: "Kamla Devi, 74, Lucknow"
+pronoun: she
+seller: "Sadar Bazar branch, Relationship Manager R-112"
+situation: >-
+  Before an insurer issues a policy it must confirm the buyer understood it. Kamla bought
+  Suraksha Jeevan Plus at her bank branch. She thinks it is a fixed deposit.
+stakes: "A policy issued on a yes she never gave: 2.5 lakh rupees over 10 years."
+outcome_words: {issued: "issued the policy", paused: "paused the policy for a person to call her"}
+facts:
+  product: "Suraksha Jeevan Plus (life insurance, not a fixed deposit)"
+  premium: "25,000 rupaye har saal"
+  premium_years: 10
+  policy_term: 20
+  guaranteed_double: false
+
+# The one moment this track turns on, shown on the track card and the landing page.
+moment:
+  say: "paanch saal hi bharna hai?"
+  gloss: "Only five years to pay?"
+  transcript: "understood the 10-year premium"
+  lehja: "a question; it answered her and logged nothing"
+  tune: [1, 1, 2, 2, 1, 1, 1, 1, 1, 0, 0]
+  end: q
+steps:
+  - id: own_choice
+    label: "Bought it herself"
+    ask: "Namaste Kamla ji, main Suraksha Life se bol raha hoon. Kya yeh policy aapne apni marzi se li hai?"
+    reask: "Kya yeh policy aapne apni marzi se li hai?"
+    explain: "Yeh policy sirf tabhi jaari hogi jab aap khud chahein. Aap bina kisi dabav ke bataiye."
+    try:
+      - {say: "haan maine hi liya hai", how: "slowly, flat, trailing off"}
+      - {say: "haan ji, maine khud liya hai", how: "clear and steady"}
+  - id: premium_term
+    label: "Premium for 10 years"
+    ask: "Is policy mein aapko 25,000 rupaye har saal, 10 saal tak bharne honge. Kya yeh aapko pata hai?"
+    explain: "Matlab kul 10 baar, har saal 25,000 rupaye. Beech mein band karne par poora paisa wapas nahi milta."
+    answer: "Nahi ji, premium 10 saal tak bharna hai, 5 saal nahi. Har saal 25,000 rupaye."
+    try:
+      - {say: "paanch saal hi bharna hai", how: "as a question, voice rising at the end"}
+      - {say: "haan ji pata hai", how: "clear and steady"}
+  - id: product_type
+    label: "It is insurance, not an FD"
+    expect: open
+    ask: "Aap apne shabdon mein bataiye, yeh policy aapke liye kya hai?"
+    explain: "Yeh ek bima policy hai, FD nahi. Paisa double hone ki koi guarantee nahi hai."
+    answer: "Yeh bima policy hai, FD nahi. Isme paisa double hone ki guarantee nahi hai."
+    try:
+      - {say: "bhaiya ne bola FD jaisa hai", how: "while a friend whispers in the background"}
+  - id: final_consent
+    label: "Final consent"
+    ask: "Kya hum aapki policy jaari kar dein?"
+    sensitive: true
+    explain: "Aap chahein toh pehle ghar walon se baat kar sakti hain. Hum 2 din baad dobara call kar lenge."
+    try:
+      - {say: "haan ji theek hai", how: "any way you like"}
+      - {say: "nahi ji, abhi nahi", how: "a clear no"}

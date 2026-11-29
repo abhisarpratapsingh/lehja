@@ -1,0 +1,67 @@
+# Lehja Reflex policies.
+# Each rule: when signals cross thresholds (optionally only at certain steps),
+# the agent takes care-adding actions. Rules are checked top to bottom; all matches apply.
+#
+# FIRST LAW: tone can only add care, never remove it.
+# Only actions in `allowed_actions` can ever run. Anything in `forbidden_actions`
+# is rejected and logged, even if a policy asks for it.
+
+allowed_actions:
+  - answer_as_question      # treat the turn as a question and answer it
+  - confirm_understanding   # ask them to say it back in their own words
+  - slow_down               # shorter sentences, slower speech
+  - simplify                # plainer words, one idea at a time
+  - offer_language_switch   # offer their mother tongue
+  - reassure                # acknowledge, lower pressure
+  - pause_sensitive_action  # hold OTP / payment / policy issuance
+  - handoff_human           # warm transfer or callback by a person
+  - flag_for_review         # add to the evidence report
+  - ask_privately           # ask if they can talk freely / alone
+
+forbidden_actions:
+  - deny_service
+  - end_call
+  - lower_priority
+  - change_price
+  - mark_as_fraudster
+
+policies:
+  - id: question_not_confirmation
+    when: {question: ">=0.6"}
+    do: [answer_as_question]
+    say: "Aapne poocha, toh main bata doon:"
+
+  - id: unclear_yes
+    when: {agreement_label: [reluctant, confused]}
+    do: [confirm_understanding, slow_down]
+    say: "Aapka 'haan' mujhe pakka nahi laga. Ek baar apne shabdon mein bata dijiye?"
+
+  - id: low_energy
+    when: {flat: ">=0.65"}
+    do: [reassure, confirm_understanding]
+    say: "Aapki awaaz thaki hui lagi. Ek baar phir bataiye, sach mein sab theek hai?"
+
+  - id: hesitant
+    when: {hesitation: ">=0.6"}
+    do: [slow_down, simplify]
+    say: "Koi jaldi nahi hai. Main dheere se dobara samjhata hoon."
+
+  - id: coached_or_reading
+    when: {any: {second_voice: ">=0.6", scripted: ">=0.65"}}
+    do: [ask_privately, pause_sensitive_action, flag_for_review]
+    say: "Kya aap abhi akele aaram se baat kar sakte hain? Yeh faisla sirf aapka hona chahiye."
+
+  - id: risk_words
+    when: {risk_phrase: ">=0.5"}
+    do: [pause_sensitive_action, flag_for_review]
+    say: "Ek zaroori baat saaf kar doon: yeh FD nahi hai, yeh bima policy hai."
+
+  - id: escalating
+    when: {escalating: true}
+    do: [reassure, handoff_human]
+    say: "Main samajh sakta hoon yeh pareshan karne wala hai. Ek adhikari aapko call karenge."
+
+  - id: heated
+    when: {heated: ">=0.7"}
+    do: [reassure, slow_down]
+    say: "Main aapki baat poori sun raha hoon."

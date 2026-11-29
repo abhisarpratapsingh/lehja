@@ -1,0 +1,3 @@
+# Optional: voiceprint check for the second_voice detector (core/lehja/voices.py).
+# Installed in Docker only. Not in requirements.txt, so the Vercel function stays pitch-only.
+onnxruntime>=1.20,<2

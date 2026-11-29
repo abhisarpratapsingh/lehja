@@ -1,0 +1,14 @@
+.venv
+.git
+core/data
+core/tests
+bench/clips
+bench/baselines
+docs/deck/fonts
+**/__pycache__
+
+# local only: never upload (user voice clips, video renders and their tooling)
+bench/clips/
+bench/baselines/
+video/
+.venv/

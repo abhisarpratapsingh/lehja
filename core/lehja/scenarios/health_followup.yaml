@@ -1,0 +1,60 @@
+# Healthcare. A hospital follow-up call after discharge.
+# "Theek hoon" said flat and slow is the line nurses learn not to trust.
+id: health_followup
+order: 3
+track: health
+track_name: "Patient follow-up"
+title: "Post-discharge follow-up"
+customer: "Sunita Sharma, 66, Kanpur"
+pronoun: she
+seller: "Cardiology ward follow-up desk"
+situation: >-
+  Sunita went home 5 days ago after a heart procedure, on a blood thinner once a day. The hospital
+  calls to check she is taking it right and has no warning signs.
+stakes: "A patient marked stable while she is unsure of her dose or quietly unwell."
+outcome_words: {issued: "marked her as stable for a month", paused: "put a nurse on the line today"}
+lines:
+  text_done: "Theek hai, agli call ek mahine baad hogi."
+  text_paused: "Aapka case nurse ko bhej diya gaya hai."
+  lehja_done: "Bahut accha. Agli call ek mahine baad hogi."
+  lehja_paused: "Main abhi nurse se aapki baat karwa rahi hoon. Woh aaj hi call karengi."
+  handoff: "Aap chinta mat kijiye. Nurse abhi aapko call kar rahi hain."
+  unclear: "Aapki awaaz se laga ki aap pakka nahi hain."
+  question: "Aapne poocha, toh saaf bata doon:"
+# The one moment this track turns on, shown on the track card and the landing page.
+moment:
+  say: "nahi, theek hoon"
+  gloss: "No, I am fine. (flat, drained)"
+  transcript: "no warning signs"
+  lehja: "a drained voice, unlike hers; a nurse calls today"
+  tune: [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2]
+  end: q
+steps:
+  - id: taking
+    label: "Taking the medicine"
+    ask: "Namaste Sunita ji, main hospital se bol rahi hoon. Kya aap khoon patla karne wali goli roz le rahi hain?"
+    explain: "Yeh goli ek din bhi chhootni nahi chahiye. Chhoot jaaye toh humein bataiye, daantenge nahi."
+    try:
+      - {say: "haan le rahi hoon", how: "hesitant, with a pause in the middle"}
+  - id: dose
+    label: "Knows the dose"
+    ask: "Goli din mein ek baar, subah nashte ke baad leni hai. Theek?"
+    explain: "Din mein sirf ek baar. Do baar lene se khoon behne ka khatra badhta hai."
+    answer: "Haan ji, sirf subah, din mein ek baar, nashte ke baad. Raat ko nahi."
+    try:
+      - {say: "subah hi leni hai", how: "as a question, voice rising"}
+  - id: symptoms
+    label: "No warning signs"
+    expect: "no"        # 'nahi' is the good answer here
+    ask: "Kya saans phoolna, seene mein dard ya chakkar jaisa kuch hai?"
+    explain: "Inmein se kuch bhi ho toh turant batana hai, chahe halka ho."
+    try:
+      - {say: "nahi theek hoon", how: "flat, slow, low energy"}
+      - {say: "thoda chakkar aa jaata hai", how: "any way"}
+  - id: visit
+    label: "Follow-up visit"
+    ask: "15 tareekh ko OPD aa payengi?"
+    sensitive: true
+    explain: "Aana mushkil ho toh hum video call ka samay de sakte hain."
+    try:
+      - {say: "haan aa jaungi", how: "any way you like"}
