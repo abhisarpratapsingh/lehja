@@ -27,6 +27,26 @@ python -m venv .venv && .venv/bin/pip install -r core/requirements.txt   # Windo
 cd core && ../.venv/bin/uvicorn lehja.api:app --port 3000                # Windows: ..\.venv\Scripts\uvicorn
 ```
 
+### Environment variables and API keys
+
+None are required: `docker compose up` starts the app at http://localhost:3000 with no `.env` file and no keys. Every variable is listed with a placeholder in `.env.example`. A feature whose key is not set says so and falls back (browser speech recognition, on-device Whisper, or typing).
+
+| Variable | Needed? | What it does |
+|---|---|---|
+| `PORT` | No (default 3000) | Port the app listens on |
+| `SARVAM_API_KEY` | Optional key | Words from Sarvam speech-to-text (saaras v4, code-mixed Hindi and English) for audio sent without a transcript |
+| `GROQ_API_KEY` | Optional key | Words from Whisper large v3 on Groq |
+| `WISPR_API_KEY` | Optional key | Words from the Wispr Flow API |
+| `LEHJA_STT` | No | Order the word sources are tried, default `sarvam,groq,wispr` |
+| `SARVAM_STT_URL`, `GROQ_STT_URL`, `GROQ_STT_MODEL`, `WISPR_API_URL` | No | Endpoint and model overrides for the word sources |
+| `LEHJA_API_KEYS` | Hosting only | `name:key` pairs; when set, other apps must send a key |
+| `LEHJA_SITE_ORIGINS` | Hosting only | Your own site's origins, which may call without a key |
+| `LEHJA_RATE_DEMO`, `LEHJA_RATE_KEY` | No | Heavy calls per minute per address and per key |
+| `LEHJA_IP_HEADER` | Hosting only | The one header your proxy sets with the caller's address |
+| `LEHJA_SERVER_PROFILES` | No | `on` or `off`: save and list voice profiles on the server (default on when self-hosted) |
+| `LEHJA_SPEAKER_MODEL` | No | Path of the voiceprint model, or `off` for pitch only |
+| `LEHJA_DATA_DIR`, `LEHJA_WEB_DIR`, `LEHJA_BENCH_RESULTS` | No | Where profiles, the web app and benchmark numbers live |
+
 ## The app
 
 - **The look**: the voice is drawn as one line of ink nodes joined by tapered necks, like the mark: node size is loudness, height is pitch against your normal. A statement lands low in ink, a question ends in an orange dot lifted above the line, risk ends in sindoor. A field of dots sits behind every page and answers the pointer, the voice and each decision. Respects reduced motion.
